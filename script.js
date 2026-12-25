@@ -66,11 +66,14 @@ function turnCard(side) {
 renderCard(readRecipient());
 stage.classList.add("ready");
 updateInteraction();
-window.setTimeout(() => {
-  curlReady = true;
-  stage.classList.add("curl-ready");
-  updateInteraction();
-  cardStatus.textContent = "Your card is ready to open";
-}, reducedMotion.matches ? 0 : CURL_DELAY);
+window.setTimeout(
+  () => {
+    curlReady = true;
+    stage.classList.add("curl-ready");
+    updateInteraction();
+    cardStatus.textContent = "Your card is ready to open";
+  },
+  reducedMotion.matches ? 0 : CURL_DELAY,
+);
 openButton.addEventListener("click", () => turnCard("inside"));
 closeButton.addEventListener("click", () => turnCard("front"));

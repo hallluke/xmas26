@@ -1,36 +1,55 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5edf3">
-  <title>Page not found</title>
-  <link rel="icon" href="data:,">
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(ellipse at 50% 36%, #f2f6f9 0%, #e5edf3 67%, #dce6ed 100%);
-      font: 500 20px "Cormorant Garamond", Georgia, serif;
-    }
-    a { color: #315c81; text-underline-offset: 4px; }
-    a:focus-visible { outline: 2px solid #315c81; outline-offset: 6px; }
-  </style>
-</head>
-<body>
-  <a id="home" href="./index.html">Return to card</a>
-  <script>
-    const project = location.hostname.endsWith(".github.io") ? location.pathname.split("/").filter(Boolean)[0] : "";
-    const home = location.protocol === "file:" ? "./index.html" : project ? "/" + project + "/" : "/";
-    document.getElementById("home").href = home;
-    if (typeof FontFace !== "undefined") {
-      const fontURL = new URL("fonts/CormorantGaramond-Medium.ttf", new URL(home, location.href));
-      const font = new FontFace("Cormorant Garamond", "url(" + JSON.stringify(fontURL.href) + ")", { weight: "500" });
-      font.load().then(loaded => document.fonts.add(loaded)).catch(() => {});
-    }
-  </script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e5edf3" />
+    <title>Page not found</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at 50% 36%, #f2f6f9 0%, #e5edf3 67%, #dce6ed 100%);
+        font:
+          500 20px "Cormorant Garamond",
+          Georgia,
+          serif;
+      }
+      a {
+        color: #315c81;
+        text-underline-offset: 4px;
+      }
+      a:focus-visible {
+        outline: 2px solid #315c81;
+        outline-offset: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="home" href="./index.html">Return to card</a>
+    <script>
+      const project = location.hostname.endsWith(".github.io")
+        ? location.pathname.split("/").filter(Boolean)[0]
+        : "";
+      const home =
+        location.protocol === "file:" ? "./index.html" : project ? "/" + project + "/" : "/";
+      document.getElementById("home").href = home;
+      if (typeof FontFace !== "undefined") {
+        const fontURL = new URL("fonts/CormorantGaramond-Medium.ttf", new URL(home, location.href));
+        const font = new FontFace(
+          "Cormorant Garamond",
+          "url(" + JSON.stringify(fontURL.href) + ")",
+          { weight: "500" },
+        );
+        font
+          .load()
+          .then((loaded) => document.fonts.add(loaded))
+          .catch(() => {});
+      }
+    </script>
+  </body>
 </html>
