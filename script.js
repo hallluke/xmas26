@@ -35,14 +35,16 @@ function updateInteraction() {
   openButton.disabled = inside || turning || !curlReady;
   closeButton.disabled = !inside || turning;
 }
-function signCard() {
+async function signCard() {
   if (signature.classList.contains("signed")) return;
+  if (!reducedMotion.matches) {
+    try {
+      penAudio.currentTime = 0;
+      await penAudio.play();
+    } catch {}
+  }
   signature.classList.add("signed");
   signature.removeAttribute("aria-hidden");
-  if (!reducedMotion.matches) {
-    penAudio.currentTime = 0;
-    penAudio.play().catch(() => {});
-  }
 }
 function finishTurn() {
   turning = false;
