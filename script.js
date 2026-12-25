@@ -62,18 +62,41 @@ function turnCard(side) {
   updateInteraction();
   window.setTimeout(finishTurn, reducedMotion.matches ? 0 : TURN_DURATION + 30);
 }
-// Initialise
-renderCard(readRecipient());
-stage.classList.add("ready");
-updateInteraction();
-window.setTimeout(
-  () => {
-    curlReady = true;
-    stage.classList.add("curl-ready");
+// Initialise only after decrypting a valid card.
+async function initialise() {
+  const token = location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+    location.replace("./");
+    return;
+  }
+  try {
+    const manifest = await CardAccess.loadManifest();
+    const recipient = await CardAccess.readCard(token, manifest);
+    renderCard(recipient);
+    stage.classList.add("ready");
     updateInteraction();
-    cardStatus.textContent = "Your card is ready to open";
-  },
-  reducedMotion.matches ? 0 : CURL_DELAY,
-);
-openButton.addEventListener("click", () => turnCard("inside"));
-closeButton.addEventListener("click", () => turnCard("front"));
+    document.getElementById("card-loading").hidden = true;
+    document.getElementById("app").hidden = false;
+    window.setTimeout(
+      () => {
+        curlReady = true;
+        stage.classList.add("curl-ready");
+        updateInteraction();
+        cardStatus.textContent = "Your card is ready to open";
+      },
+      reducedMotion.matches ? 0 : CURL_DELAY,
+    );
+    openButton.addEventListener("click", () => turnCard("inside"));
+    closeButton.addEventListener("click", () => turnCard("front"));
+  } catch (error) {
+    if (error instanceof CardAccess.InvalidCardError) {
+      location.replace("./");
+      return;
+    }
+    document.getElementById("load-message").textContent =
+      "Unable to open the card. Please try again.";
+    document.getElementById("load-return").hidden = false;
+  }
+}
+initialise();
+window.addEventListener("hashchange", () => location.reload());

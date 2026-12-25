@@ -28,20 +28,6 @@ function integer(random, min, max) {
 function choose(random, items) {
   return items[Math.floor(random() * items.length)];
 }
-function readRecipient() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.has("random")) {
-    const seed = Array.from(crypto.getRandomValues(new Uint32Array(2)), (n) =>
-      n.toString(16).padStart(8, "0"),
-    ).join("");
-    return { name: "", seed: "random-" + seed };
-  }
-  const input = params.get("name") || "";
-  const name = Array.from(input.normalize("NFC").trim().replace(/\s+/gu, " "))
-    .slice(0, 80)
-    .join("");
-  return { name, seed: name ? name.toLowerCase() : "winter" };
-}
 // SVG geometry helpers
 function svgElement(tag, attributes = {}) {
   const node = document.createElementNS(SVG_NS, tag);
