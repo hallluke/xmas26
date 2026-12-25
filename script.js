@@ -41,6 +41,7 @@ async function signCard() {
     try {
       penAudio.currentTime = 0;
       await penAudio.play();
+      await new Promise((resolve) => setTimeout(resolve, 80));
     } catch {}
   }
   signature.classList.add("signed");
